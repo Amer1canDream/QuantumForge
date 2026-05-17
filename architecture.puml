@@ -1,0 +1,58 @@
+@startuml
+!theme materia-outline
+title Архитектура ежедневного обновления RAG-базы знаний
+
+skinparam componentStyle rectangle
+skinparam linetype ortho
+
+actor "Cron 06:00\n(launchd / systemd)" as cron #LightBlue
+
+package "Источник данных" {
+    folder "docs/\n(новые .txt, .md)" as docs
+    note bottom of docs
+        Может быть заменён на:
+        S3, Google Drive,
+        Git-репозиторий, RSS
+    end note
+}
+
+package "Pipeline (update_index.py)" {
+    component "1. Сканер\n(SHA-256, state.json)" as scan
+    component "2. Фильтр\n(prompt-injection /\n  secret-detection)" as filter
+    component "3. Splitter\n(RecursiveCharacter)" as split
+    component "4. Embedder\n(multilingual-e5-small)" as embed
+    component "5. Updater\n(add/delete chunks)" as update
+}
+
+database "ChromaDB\n(chroma_db/)" as db
+folder "knowledge_base/\n(архив)" as kb
+file "state.json\n(хеши файлов)" as state
+
+package "Логирование" {
+    file "logs/update.log\n(человекочитаемый)" as log_human
+    file "logs/update_history.jsonl\n(структурированный)" as log_json
+}
+
+cron --> scan : запуск\nежедневно
+docs --> scan : чтение
+scan --> filter : новые/изменённые
+filter --> split : чистые файлы
+filter ..> log_json : отклонённые (warning)
+split --> embed : чанки
+embed --> update : векторы 384-dim
+update --> db : add / delete
+update --> kb : копия исходника
+scan <--> state : сравнение и обновление\nхешей
+
+update --> log_human : info
+update --> log_json : JSON-запись
+filter --> log_human : warnings
+embed --> log_human : ошибки
+
+note right of db
+  RAG-бот (rag_bot.py)
+  читает из этой же БД
+  в реальном времени
+end note
+
+@enduml

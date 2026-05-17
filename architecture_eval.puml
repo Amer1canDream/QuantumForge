@@ -1,0 +1,73 @@
+@startuml
+title Жизненный цикл запроса и оценки RAG-бота
+
+actor User as user
+participant "Bot CLI / API" as bot
+participant "Retriever\n(Chroma + e5-small)" as ret
+database "ChromaDB" as db
+participant "Security Filter\n(injections, secrets)" as sec
+participant "LLM\n(YandexGPT)" as llm
+database "logs/queries.jsonl" as qlog
+participant "evaluate.py" as eval
+participant "Golden Set" as golden
+database "logs/evaluation_report.md" as report
+
+== Обычный запрос ==
+user -> bot: вопрос
+bot -> ret: encode(question)
+ret -> db: query top-K vectors
+db --> ret: chunks + distances
+alt min_distance > threshold
+    ret --> bot: пусто
+    bot --> user: "Я не знаю"
+    bot -> qlog: лог: chunks_found=false
+else есть совпадения
+    ret --> bot: chunks
+    bot -> sec: проверить контекст
+    alt инъекция / секрет
+        sec --> bot: REDACTED chunks
+    end
+    bot -> llm: system + few-shot + context + question
+    llm --> bot: ответ (CoT)
+    bot -> sec: пост-фильтр ответа
+    sec --> bot: чистый ответ
+    bot --> user: ответ
+    bot -> qlog: лог: query, sources, success_flag
+end
+
+== Автотест на золотом наборе ==
+eval -> golden: загрузить вопросы
+loop по каждому вопросу
+    eval -> bot: спросить
+    bot -> ret: поиск
+    ret -> db: запрос
+    db --> ret: chunks
+    ret --> bot: chunks
+    bot -> llm: промпт
+    llm --> bot: ответ
+    bot --> eval: ответ + sources
+    eval -> eval: grade()\n(keywords / idk / sources)
+    eval -> qlog: запись результата
+end
+eval -> report: сгенерировать отчёт
+
+== Возможные точки сбоя ==
+note over ret, db #FFCCCC
+  • Пустой индекс
+  • Чанки нерелевантны
+  • Поломка эмбеддера
+end note
+note over sec #FFCCCC
+  • Инъекция прошла фильтр
+end note
+note over llm #FFCCCC
+  • Галлюцинация
+  • Таймаут API
+  • Не следует CoT
+end note
+note over qlog #FFCCCC
+  • Лог не пишется
+  • JSON битый
+end note
+
+@enduml

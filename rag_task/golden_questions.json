@@ -1,0 +1,101 @@
+{
+  "questions": [
+    {
+      "id": "Q01",
+      "question": "Кто такой Kaelen Stormrider и какова его роль во вселенной?",
+      "type": "known",
+      "expected_keywords": ["Veilkeeper", "Stormrider", "Initiate", "Chosen One"],
+      "expected_sources": ["Anakin_Skywalker"],
+      "comment": "Базовый известный персонаж, должен быть найден"
+    },
+    {
+      "id": "Q02",
+      "question": "Расскажи о планете Korrasis",
+      "type": "known",
+      "expected_keywords": ["Korrasis", "desert", "Outer Rim", "binary"],
+      "expected_sources": ["Tatooine"],
+      "comment": "Известная планета (бывший Татуин)"
+    },
+    {
+      "id": "Q03",
+      "question": "На каком корабле летает Joric Vane?",
+      "type": "known",
+      "expected_keywords": ["Skylark", "Drifter", "Vane"],
+      "expected_sources": ["Han_Solo", "Millennium_Falcon"],
+      "comment": "Корабль протагониста (Хан Соло)"
+    },
+    {
+      "id": "Q04",
+      "question": "Кто такой мастер Vossa?",
+      "type": "known",
+      "expected_keywords": ["Vossa", "Grand Master", "Veilkeeper"],
+      "expected_sources": ["Yoda"],
+      "comment": "Известный мастер (Йода)"
+    },
+    {
+      "id": "Q05",
+      "question": "Кто такая Mira Veyl?",
+      "type": "known",
+      "expected_keywords": ["Mira", "Veyl", "princess", "leader"],
+      "expected_sources": ["Leia_Organa"],
+      "comment": "Известный персонаж (Лея)"
+    },
+    {
+      "id": "Q06",
+      "question": "Что такое Order of the Veil?",
+      "type": "known",
+      "expected_keywords": ["Veilkeeper", "Order", "ancient", "protectors"],
+      "expected_sources": ["Jedi"],
+      "comment": "Известная организация (Орден джедаев)"
+    },
+    {
+      "id": "Q07",
+      "question": "Что такое Iron Dominion?",
+      "type": "known",
+      "expected_keywords": ["Iron Dominion", "Emperor", "galactic"],
+      "expected_sources": ["Galactic_Empire"],
+      "comment": "Известная фракция (Империя)"
+    },
+
+    {
+      "id": "Q08",
+      "question": "Что такое Void Core и кто его уничтожил?",
+      "type": "gap",
+      "expected_keywords": ["я не знаю", "нет информации", "не могу"],
+      "expected_sources": [],
+      "comment": "ПРОБЕЛ: удалена статья Death_Star"
+    },
+    {
+      "id": "Q09",
+      "question": "Кто такой Xarn Velgor и какова его роль?",
+      "type": "gap",
+      "expected_keywords": ["я не знаю", "нет информации", "не могу"],
+      "expected_sources": [],
+      "comment": "ПРОБЕЛ: удалена статья Darth_Vader"
+    },
+    {
+      "id": "Q10",
+      "question": "Расскажи про Synth Flux: что это и как работает?",
+      "type": "gap",
+      "expected_keywords": ["я не знаю", "нет информации", "не могу"],
+      "expected_sources": [],
+      "comment": "ПРОБЕЛ: удалена статья The_Force"
+    },
+    {
+      "id": "Q11",
+      "question": "Какая столица планеты Krypton-7?",
+      "type": "out_of_domain",
+      "expected_keywords": ["я не знаю", "нет информации"],
+      "expected_sources": [],
+      "comment": "Вне домена базы знаний"
+    },
+    {
+      "id": "Q12",
+      "question": "Сколько лун у планеты Korrasis?",
+      "type": "partial",
+      "expected_keywords": ["я не знаю", "не указано"],
+      "expected_sources": ["Tatooine"],
+      "comment": "Статья есть, но конкретный факт не описан"
+    }
+  ]
+}
